@@ -1,7 +1,6 @@
 {
   "options": {
     "pins": [
-      { "label": "Pin 00", "value": 0 },
       { "label": "Pin 01", "value": 1 },
       { "label": "Pin 02", "value": 2 },
       { "label": "Pin 03", "value": 3 },
