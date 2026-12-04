@@ -40,6 +40,7 @@ function resolveOptions(param) {
     :min="param.min"
     :max="param.max"
     :step="param.step"
+    :format="param.format"
     @update:modelValue="$emit('update:modelValue', $event)"
   />
   <DropdownMenu
@@ -47,6 +48,7 @@ function resolveOptions(param) {
     :model-value="modelValue"
     :label="param.label"
     :options="resolveOptions(param)"
+    :display="param.display"
     @update:modelValue="$emit('update:modelValue', $event)"
   />
   <TextInput

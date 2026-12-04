@@ -12,7 +12,7 @@ A dashboard for starting/stopping robot processes and calling robot services. A 
 
 # Dependencies
 
-- **ROS 2 Jazzy** — the backend imports `rclpy`, `ur_dashboard_msgs`, and `controller_manager_msgs`, which come from the ROS install, and it sources `~/repos/ros2_ws/install/setup.bash` at startup, so that workspace must exist on the target machine.
+- **ROS 2 Jazzy** — the backend imports `rclpy`. Install ROS 2 Jazzy and source the ROS environment before running the backend manually.
 - **tmux** — managed processes run as windows in the `rgt` tmux session.
 - **Python 3** with the `venv` module.
 - **Node.js** `^22.18.0 || >=24.12.0` — nvm or a system package both work; `./install.sh` makes the active one visible to systemd. Recommended via nvm:
@@ -22,14 +22,14 @@ nvm install 24
 
 # Install
 
-The systemd unit files hardcode `User=mfi` and the install path `/home/mfi/repos/rgt_desk`, so on the target machine clone the repo to that location as that user. Everything below assumes the repo is at `~/repos/rgt_desk`.
+The install is user- and location-agnostic: `install.sh` renders the unit templates in `systemd_services/*.service.template` for whoever runs it, based on the directory the repo is cloned to. The only thing it asks for is the path to your ROS 2 workspace (default `~/repos/ros2_ws`; it must be built). Everything below assumes the repo is at `~/repos/rgt_desk`.
 
 1. Clone this repo:
 ```bash
 git clone https://github.com/alexmnr/rgt_desk.git ~/repos/rgt_desk
 ```
 
-2. Run the install script (needs sudo). It creates the backend virtualenv and installs its Python dependencies, links the active `node`/`npm` into `/usr/local/bin` so the systemd unit can find them regardless of how Node was installed, installs the frontend dependencies and builds it, symlinks the unit files into `/etc/systemd/system`, then enables and starts both services:
+2. Run the install script (needs sudo). It creates the backend virtualenv and installs its Python dependencies, links the active `node`/`npm` into `/usr/local/bin` so the systemd unit can find them regardless of how Node was installed, installs the frontend dependencies and builds it, writes the rendered unit files into `/etc/systemd/system`, then enables and starts both services:
 ```bash
 cd ~/repos/rgt_desk && ./install.sh
 ```
@@ -50,25 +50,21 @@ Note: the backend service sets `ROS_DOMAIN_ID=19`. If your robots use a differen
 journalctl -u rgt_desk_backend.service -f
 journalctl -u rgt_desk_frontend.service -f
 ```
-- **Watch the managed processes:** `tmux attach -t rgt` (Ctrl-b n to switch windows).
+- **Watch managed processes and service calls:** `tmux attach -t rgt` (Ctrl-b n to switch windows). Service calls use `service-<name>` windows that close after completion or cancellation. Their logs disappear when the window closes. The dashboard's service cards also provide live **Logs**, call status, and **Cancel call**. Cancellation stops the local client; the ROS server may continue work it has already accepted.
 
 ### Running without systemd (development)
 
-Backend — run from inside `rgt_desk_backend/` (imports are flat and process scripts are invoked via relative paths), with the ROS environment sourced:
+From the repository root, run each script in a separate terminal. Source your ROS 2 environment before starting the backend:
 ```bash
-cd ~/repos/rgt_desk/rgt_desk_backend
-source .venv/bin/activate
-source /opt/ros/jazzy/setup.bash
-source ~/repos/ros2_ws/install/setup.bash
-uvicorn main:app --host 0.0.0.0 --port 8000
+./rgt_desk_backend/run.sh
+./rgt_desk_frontend/run.sh
 ```
 
-Frontend — hot-reload dev server:
-```bash
-cd ~/repos/rgt_desk/rgt_desk_frontend
-npm install
-npm run dev
-```
+The backend creates or reuses `.venv`, installs `requirements.txt`, and starts uvicorn. ROS 2 and its message packages, Python with venv support, and tmux must already be installed. The virtual environment includes system packages so ROS Python dependencies remain available.
+
+The frontend requires Node.js/npm, installs dependencies with `npm ci`, builds the app, and serves it at **http://localhost:5173**. The backend defaults to port **8000** and `ROS_DOMAIN_ID=19`. Both bind to `0.0.0.0`; override `BIND_HOST` or `PORT` per command, for example `PORT=8080 ./rgt_desk_frontend/run.sh`. Extra arguments go to uvicorn or Vite preview. Stop either with Ctrl-C.
+
+For frontend hot reload, run `npm run dev -- --host 0.0.0.0` from `rgt_desk_frontend/` after the first setup.
 
 # Update
 
@@ -94,7 +90,7 @@ No Python changes needed. The name is the glue: the script name, the tmux window
 ros2 launch sick_scan sick_scan.launch.py ns:=lidar
 ```
 ```bash
-# service_scripts/grip.sh — one-shot: runs and exits
+# service_scripts/grip.sh — one-shot: runs in service-grip; window closes after exit
 ros2 service call /$1/grip robot_manager_interfaces/srv/Grip "{force: $2}"
 ```
 
@@ -119,6 +115,10 @@ A process only shows `running` once its tmux window exists *and* a matching ROS 
 ```
 
 Param types: `toggle`, `slider` (`min`/`max`/`step`), and `select` (`options` is either the name of a shared option set defined in `panels.json`, like `robots`, or an inline `[{label, value}]` array). The panel's `default` fields become the store's initial values. No other frontend code is needed — the card, its controls, and its defaults are all generated from the config.
+
+Select controls use side-by-side buttons for up to four options by default. Add `"display": "segmented"` to keep the buttons as the option list grows; they wrap to fit the panel. Both tool selectors use this setting.
+
+To reassign panes, move their complete objects between `tabs.main.panels`, `tabs.sensors.panels`, `tabs.tools.panels`, `tabs.utilities.panels`, and `tabs.space_panda.panels` in `rgt_desk_frontend/src/config/panels.json`. Array order controls display order. Keep each pane's `id` unchanged and unique across tabs; its parameters, defaults, actions, and status follow it automatically. Each tab also sets its own `columns` and `logs`. Tools starts empty so you can choose its contents. Rebuild the frontend after editing when using the preview server; Vite development mode reloads automatically.
 
 **4. Restart both services** (as shown above) to pick up the backend and frontend changes.
 

@@ -8,7 +8,7 @@
       { "label": "None", "value": "" },
       { "label": "Sander", "value": "sander" },
       { "label": "Grinder", "value": "grinder" },
-      { "label": "Gelsight Vision", "value": "gelsight_vision" },
+      { "label": "Gelsight", "value": "gelsight_vision" },
       { "label": "Gripper", "value": "gripper" }
     ],
     "locations": [
@@ -43,6 +43,7 @@
   "tabs": {
     "main": {
       "columns": 2,
+      "logs": true,
       "panels": [
         {
           "type": "process",
@@ -50,7 +51,7 @@
           "title": "UR 20",
           "description": "Start UR20 ROS2 driver, moveit & ur_robot_manager. Optionally run the system with mock hardware.",
           "params": [
-            { "key": "use_mock_hardware", "type": "toggle", "label": "Use Mock Hardware" }
+            { "key": "use_mock_hardware", "type": "toggle", "label": "Mock hardware" }
           ]
         },
         {
@@ -59,8 +60,8 @@
           "title": "Nex 10",
           "description": "Start Nex10 ROS2 driver, moveit & ynx_robot_manager. Optionally run the system with mock hardware and the ATI Force-Torque Sensor.",
           "params": [
-            { "key": "use_mock_hardware", "type": "toggle", "label": "Use Mock Hardware" },
-            { "key": "use_ft_sensor", "type": "toggle", "label": "Use FT Sensor", "default": true }
+            { "key": "use_mock_hardware", "type": "toggle", "label": "Mock hardware" },
+            { "key": "use_ft_sensor", "type": "toggle", "label": "Force / torque sensor", "default": true }
           ]
         },
         {
@@ -81,6 +82,7 @@
     },
     "sensors": {
       "columns": 3,
+      "logs": true,
       "panels": [
         {
           "type": "process",
@@ -102,14 +104,20 @@
           "title": "Bed Side Audio",
           "description": "Start the Bed Side Audio System.",
           "params": []
-        },
+        }
+      ]
+    },
+    "tools": {
+      "columns": 3,
+      "logs": true,
+      "panels": [
         {
           "type": "process",
           "id": "gripper",
           "title": "Gripper",
           "description": "Start the gripper controller. Optionally run with mock hardware.",
           "params": [
-            { "key": "use_mock_hardware", "type": "toggle", "label": "Use Mock Hardware" }
+            { "key": "use_mock_hardware", "type": "toggle", "label": "Mock hardware" }
           ]
         },
         {
@@ -125,21 +133,22 @@
           "title": "Tool Side Gelsight",
           "description": "Start the Tool Side Gelsight.",
           "params": []
+        },
+        {
+          "type": "service",
+          "id": "gripper_command",
+          "title": "Gripper Command",
+          "description": "Move the gripper to a position from 0 to 1.",
+          "params": [
+            { "key": "position", "type": "slider", "label": "Position", "min": 0, "max": 1, "step": 0.01, "default": 0 }
+          ]
         }
       ]
     },
     "utilities": {
       "columns": 2,
+      "logs": true,
       "panels": [
-        {
-          "type": "process",
-          "id": "spacemouse",
-          "title": "Spacemouse",
-          "description": "Start the Spacemouse Teleoperation Node.",
-          "params": [
-            { "key": "ns", "type": "select", "label": "Robot", "options": "robots" }
-          ]
-        },
         {
           "type": "service",
           "id": "home",
@@ -147,7 +156,7 @@
           "description": "Home the robot at a specified speed.",
           "params": [
             { "key": "ns", "type": "select", "label": "Robot", "options": "robots" },
-            { "key": "speed", "type": "slider", "label": "Speed (%)", "min": 0.1, "max": 1.0, "step": 0.1, "default": 0.1 }
+            { "key": "speed", "type": "slider", "label": "Speed", "format": "percent", "min": 0.1, "max": 1.0, "step": 0.1, "default": 0.1 }
           ]
         },
         {
@@ -157,7 +166,7 @@
           "description": "Park the robot at a specified speed.",
           "params": [
             { "key": "ns", "type": "select", "label": "Robot", "options": "robots" },
-            { "key": "speed", "type": "slider", "label": "Speed (%)", "min": 0.1, "max": 1.0, "step": 0.1, "default": 0.1 }
+            { "key": "speed", "type": "slider", "label": "Speed", "format": "percent", "min": 0.1, "max": 1.0, "step": 0.1, "default": 0.1 }
           ]
         },
         {
@@ -165,9 +174,10 @@
           "id": "change_tool",
           "title": "Change Tool",
           "description": "Change the tool of a specified robot.",
+          "note": "None: return current tool only.",
           "params": [
             { "key": "robot", "type": "select", "label": "Robot", "options": "robots" },
-            { "key": "tool", "type": "select", "label": "Tool", "options": "tools" }
+            { "key": "tool", "type": "select", "label": "Tool", "options": "tools", "display": "segmented" }
           ]
         },
         {
@@ -175,9 +185,19 @@
           "id": "override_tool_location",
           "title": "Override Tool Location",
           "description": "Override the location of a specific tool.",
+          "note": "Updates TF ownership only; no physical tool change.",
           "params": [
-            { "key": "tool", "type": "select", "label": "Tool", "options": "tools" },
+            { "key": "tool", "type": "select", "label": "Tool", "options": "tools", "display": "segmented" },
             { "key": "location", "type": "select", "label": "Location", "options": "locations" }
+          ]
+        },
+        {
+          "type": "process",
+          "id": "spacemouse",
+          "title": "Spacemouse",
+          "description": "Start the Spacemouse Teleoperation Node.",
+          "params": [
+            { "key": "ns", "type": "select", "label": "Robot", "options": "robots" }
           ]
         },
         {
@@ -204,6 +224,7 @@
     },
     "space_panda": {
       "columns": 2,
+      "logs": true,
       "panels": [
         {
           "type": "process",
@@ -226,11 +247,11 @@
           "description": "Change the Space Panda Link Parameters on the fly.",
           "span": 2,
           "params": [
-            { "key": "mimicing_scale", "type": "slider", "label": "Mimicing Scale", "min": 0.1, "max": 2.0, "step": 0.1, "default": 1.0 },
+            { "key": "mimicing_scale", "type": "slider", "label": "Mimicking scale", "min": 0.1, "max": 2.0, "step": 0.1, "default": 1.0 },
             { "key": "wrench_passthrough_force_scale", "type": "slider", "label": "Force Scale", "min": 0.0, "max": 1.0, "step": 0.1, "default": 0.3 },
             { "key": "wrench_passthrough_torque_scale", "type": "slider", "label": "Torque Scale", "min": 0.0, "max": 1.0, "step": 0.1, "default": 0.3 },
             { "key": "damping_value", "type": "slider", "label": "Damping Value", "min": 10, "max": 150, "step": 10, "default": 100.0 },
-            { "key": "mimicing_enabled", "type": "toggle", "label": "Mimicing Enabled" },
+            { "key": "mimicing_enabled", "type": "toggle", "label": "Mimicking enabled" },
             { "key": "wrench_passthrough_enabled", "type": "toggle", "label": "Wrench Passthrough Enabled" },
             { "key": "damping_enabled", "type": "toggle", "label": "Damping Enabled" }
           ]
