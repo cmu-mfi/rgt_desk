@@ -19,9 +19,9 @@ onUnmounted(() => store.stopPolling());
 <template>
   <div class="desk-shell">
     <header class="app-header">
-      <RouterLink :to="{ name: config.defaultTab }" class="brand" aria-label="RGT Desk home">
+      <RouterLink :to="{ name: config.defaultTab }" class="brand" aria-label="YNX Desk home">
         <Hexagon :size="23" :stroke-width="1.7" />
-        <span>RGT <strong>Desk</strong></span>
+        <span>YNX <strong>Desk</strong></span>
       </RouterLink>
       <nav class="main-nav" aria-label="Main navigation">
         <RouterLink v-for="link in links" :key="link.name" :to="{ name: link.name }" class="nav-link" exact-active-class="is-active">
