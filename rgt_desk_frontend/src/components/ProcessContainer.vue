@@ -6,6 +6,7 @@ import PanelIcon from './PanelIcon.vue';
 import TerminalLogs from './TerminalLogs.vue';
 const props = defineProps({
   title: { type: String, required: true }, id: { type: String, required: true },
+  icon: String,
   description: { type: String, default: '' },
   note: { type: String, default: '' }, showLogs: { type: Boolean, default: false },
   logsOpen: { type: Boolean, default: false }, hasParams: { type: Boolean, default: false },
@@ -23,7 +24,7 @@ const logLines = computed(() => store.process_logs[props.id] ?? []);
 
 <template>
   <article class="panel" :data-status="currentStatus" :aria-labelledby="`${id}-title`">
-    <header class="panel-header"><PanelIcon :id="id" /><h2 class="panel-title" :id="`${id}-title`">{{ title }}</h2><span class="status-badge" :title="currentStatus === 'started' ? 'Process started; waiting for a matching ROS node.' : undefined"><span class="status-dot" />{{ statusText }}</span></header>
+    <header class="panel-header"><PanelIcon :name="icon" /><h2 class="panel-title" :id="`${id}-title`">{{ title }}</h2><span class="status-badge" :title="currentStatus === 'started' ? 'Process started; waiting for a matching ROS node.' : undefined"><span class="status-dot" />{{ statusText }}</span></header>
     <p v-if="description" class="panel-description">{{ description }}</p>
     <div v-if="hasParams || note" class="panel-body" :class="{ 'launch-parameters': hasParams }">
       <h3 v-if="hasParams" class="settings-label">Parameters for next launch</h3><slot />

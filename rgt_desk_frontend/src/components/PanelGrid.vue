@@ -1,6 +1,5 @@
 <script setup>
 import { computed, ref } from 'vue';
-import { useRoute } from 'vue-router';
 import { Terminal } from '@lucide/vue';
 import ProcessContainer from './ProcessContainer.vue';
 import ServiceContainer from './ServiceContainer.vue';
@@ -8,13 +7,12 @@ import ParamControl from './ParamControl.vue';
 import { useStore } from '../stores/store';
 
 const props = defineProps({
+  title: { type: String, required: true },
   panels: { type: Array, required: true },
   columns: { type: Number, default: 2 },
   showLogs: { type: Boolean, default: false },
 });
 const store = useStore();
-const route = useRoute();
-const titles = { '/main': 'Main', '/sensors': 'Sensors', '/tools': 'Tools', '/utilities': 'Utilities', '/space_panda': 'Space Panda' };
 const logState = ref({});
 const anyLogsOpen = computed(() => props.panels.some(panel => logState.value[panel.id]));
 
@@ -27,7 +25,7 @@ function toggleAllLogs() {
 <template>
   <section>
     <div class="panel-toolbar">
-      <h1>{{ titles[route.path] }}</h1>
+      <h1>{{ title }}</h1>
       <button v-if="showLogs && panels.length" class="quiet-btn" @click="toggleAllLogs" :aria-pressed="anyLogsOpen">
         <Terminal :size="14" />{{ anyLogsOpen ? 'Collapse all logs' : 'Expand all logs' }}
       </button>
@@ -36,7 +34,7 @@ function toggleAllLogs() {
     <div class="panel-grid" :class="{ 'three-columns': columns === 3, 'one-column': columns === 1 }">
       <template v-for="panel in panels" :key="panel.id">
         <component :is="panel.type === 'process' ? ProcessContainer : ServiceContainer"
-          :title="panel.title" :description="panel.description" :note="panel.note" :id="panel.id"
+          :title="panel.title" :icon="panel.icon" :description="panel.description" :note="panel.note" :id="panel.id"
           :show-logs="showLogs" :logs-open="!!logState[panel.id]" :has-params="!!panel.params?.length"
           :class="{ 'panel-span': panel.span === 2 }"
           @logs-change="logState[panel.id] = $event"

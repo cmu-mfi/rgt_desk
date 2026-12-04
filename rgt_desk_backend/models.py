@@ -5,11 +5,11 @@ from pydantic import BaseModel, Field
 class StartProcessRequest(BaseModel):
     name: str = Field(
             ...,
-            description="Process id to start — must match a key in config.json's `processes` (and the panel id in panels.json).",
+            description="Process id to start — must match a key in the backend config's `processes` and the panel id in the frontend config.",
             )
     params: Optional[Dict[str, Any]] = Field(
             None,
-            description="Param values keyed by the panel's param `key`s from panels.json: toggles arrive as booleans, sliders as numbers, selects as strings.",
+            description="Param values keyed by the panel's param `key`s in the frontend config: toggles arrive as booleans, sliders as numbers, selects as strings.",
             )
     model_config = {
         "json_schema_extra": {
@@ -40,7 +40,7 @@ class RunServiceRequest(BaseModel):
             )
     params: Optional[Dict[str, Any]] = Field(
             None,
-            description="Param values keyed by the panel's param `key`s from panels.json.",
+            description="Param values keyed by the panel's param `key`s in the frontend config.",
             )
     model_config = {
         "json_schema_extra": {

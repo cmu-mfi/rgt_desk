@@ -6,6 +6,7 @@ import PanelIcon from './PanelIcon.vue';
 import TerminalLogs from './TerminalLogs.vue';
 const props = defineProps({
   title: { type: String, required: true }, id: { type: String, required: true },
+  icon: String,
   description: { type: String, default: '' },
   note: { type: String, default: '' }, hasParams: { type: Boolean, default: false },
   showLogs: Boolean, logsOpen: Boolean,
@@ -23,7 +24,7 @@ const labels = { gripper_command: 'Command gripper', home: 'Home robot', park: '
 </script>
 <template>
   <article class="panel" :data-status="currentStatus" :aria-labelledby="`${id}-title`">
-    <header class="panel-header"><PanelIcon :id="id" /><h2 class="panel-title" :id="`${id}-title`">{{ title }}</h2><span class="status-badge"><span class="status-dot" />{{ statusText }}</span></header>
+    <header class="panel-header"><PanelIcon :name="icon" /><h2 class="panel-title" :id="`${id}-title`">{{ title }}</h2><span class="status-badge"><span class="status-dot" />{{ statusText }}</span></header>
     <p v-if="description" class="panel-description">{{ description }}</p>
     <fieldset class="panel-body" :disabled="executing || !!pending"><legend class="sr-only">{{ title }} parameters</legend><slot /></fieldset>
     <p v-if="note" class="panel-note">{{ note }}</p>

@@ -40,14 +40,18 @@
       { "label": "High", "value": 1 }
     ]
   },
+  "defaultTab": "main",
   "tabs": {
     "main": {
+      "title": "Main",
+      "icon": "LayoutDashboard",
       "columns": 2,
       "logs": true,
       "panels": [
         {
           "type": "process",
           "id": "ur20",
+          "icon": "Bot",
           "title": "UR 20",
           "description": "Start UR20 ROS2 driver, moveit & ur_robot_manager. Optionally run the system with mock hardware.",
           "params": [
@@ -57,6 +61,7 @@
         {
           "type": "process",
           "id": "nex10",
+          "icon": "Bot",
           "title": "Nex 10",
           "description": "Start Nex10 ROS2 driver, moveit & ynx_robot_manager. Optionally run the system with mock hardware and the ATI Force-Torque Sensor.",
           "params": [
@@ -67,6 +72,7 @@
         {
           "type": "process",
           "id": "rgt_manager",
+          "icon": "Cpu",
           "title": "RGT Manager",
           "description": "Start the RGT Manager.",
           "params": []
@@ -74,6 +80,7 @@
         {
           "type": "process",
           "id": "foxglove_bridge",
+          "icon": "Network",
           "title": "Foxglove Bridge",
           "description": "Start the Foxglove Bridge",
           "params": []
@@ -81,12 +88,15 @@
       ]
     },
     "sensors": {
+      "title": "Sensors",
+      "icon": "Radio",
       "columns": 3,
       "logs": true,
       "panels": [
         {
           "type": "process",
           "id": "bed_side_cam",
+          "icon": "Camera",
           "title": "Bed Side Camera",
           "description": "Start the Bed Side Camera (realsense).",
           "params": []
@@ -94,6 +104,7 @@
         {
           "type": "process",
           "id": "bed_side_thermal",
+          "icon": "Thermometer",
           "title": "Bed Side Thermal",
           "description": "Start the Bed Side Thermal Camera (seek thermal).",
           "params": []
@@ -101,6 +112,7 @@
         {
           "type": "process",
           "id": "bed_side_audio",
+          "icon": "AudioLines",
           "title": "Bed Side Audio",
           "description": "Start the Bed Side Audio System.",
           "params": []
@@ -108,12 +120,15 @@
       ]
     },
     "tools": {
+      "title": "Tools",
+      "icon": "Wrench",
       "columns": 3,
       "logs": true,
       "panels": [
         {
           "type": "process",
           "id": "gripper",
+          "icon": "Hand",
           "title": "Gripper",
           "description": "Start the gripper controller. Optionally run with mock hardware.",
           "params": [
@@ -123,6 +138,7 @@
         {
           "type": "process",
           "id": "tool_side_cam",
+          "icon": "Camera",
           "title": "Tool Side Camera",
           "description": "Start the Tool Side Camera (realsense).",
           "params": []
@@ -130,6 +146,7 @@
         {
           "type": "process",
           "id": "tool_side_gelsight",
+          "icon": "ScanLine",
           "title": "Tool Side Gelsight",
           "description": "Start the Tool Side Gelsight.",
           "params": []
@@ -137,6 +154,7 @@
         {
           "type": "service",
           "id": "gripper_command",
+          "icon": "Hand",
           "title": "Gripper Command",
           "description": "Move the gripper to a position from 0 to 1.",
           "params": [
@@ -146,12 +164,15 @@
       ]
     },
     "utilities": {
+      "title": "Utilities",
+      "icon": "Toolbox",
       "columns": 2,
       "logs": true,
       "panels": [
         {
           "type": "service",
           "id": "home",
+          "icon": "House",
           "title": "Home",
           "description": "Home the robot at a specified speed.",
           "params": [
@@ -162,6 +183,7 @@
         {
           "type": "service",
           "id": "park",
+          "icon": "CircleDot",
           "title": "Park",
           "description": "Park the robot at a specified speed.",
           "params": [
@@ -172,6 +194,7 @@
         {
           "type": "service",
           "id": "change_tool",
+          "icon": "Wrench",
           "title": "Change Tool",
           "description": "Change the tool of a specified robot.",
           "note": "None: return current tool only.",
@@ -183,6 +206,7 @@
         {
           "type": "service",
           "id": "override_tool_location",
+          "icon": "Settings2",
           "title": "Override Tool Location",
           "description": "Override the location of a specific tool.",
           "note": "Updates TF ownership only; no physical tool change.",
@@ -194,6 +218,7 @@
         {
           "type": "process",
           "id": "spacemouse",
+          "icon": "Gamepad2",
           "title": "Spacemouse",
           "description": "Start the Spacemouse Teleoperation Node.",
           "params": [
@@ -203,6 +228,7 @@
         {
           "type": "service",
           "id": "set_io",
+          "icon": "Plug",
           "title": "Set IO",
           "description": "Set the state of any IO pin on a specified robot.",
           "params": [
@@ -214,6 +240,7 @@
         {
           "type": "process",
           "id": "rosbag_record",
+          "icon": "Video",
           "title": "Rosbag Record",
           "description": "Record robot and sensor data in a rosbag. Name: mfirgt_<timestamp>_<name>. Path: /home/mfi/rgt_rosbags/",
           "params": [
@@ -223,12 +250,15 @@
       ]
     },
     "space_panda": {
+      "title": "Space Panda",
+      "icon": "Panda",
       "columns": 2,
       "logs": true,
       "panels": [
         {
           "type": "process",
           "id": "panda",
+          "icon": "Panda",
           "title": "Panda",
           "description": "Start the Franka Emika Panda Controller.",
           "params": []
@@ -236,6 +266,7 @@
         {
           "type": "process",
           "id": "space_panda_link",
+          "icon": "Link",
           "title": "Space Panda Link",
           "description": "Start the Space Panda Link between the Franka Emika Panda and the UR20.",
           "params": []
@@ -243,6 +274,7 @@
         {
           "type": "service",
           "id": "space_panda_link_parameters",
+          "icon": "Settings2",
           "title": "Space Panda Link Parameters",
           "description": "Change the Space Panda Link Parameters on the fly.",
           "span": 2,

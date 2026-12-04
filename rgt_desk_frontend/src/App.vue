@@ -2,16 +2,16 @@
 import { onMounted, onUnmounted } from 'vue';
 import { RouterLink, RouterView } from 'vue-router';
 import { useStore } from './stores/store';
-import { Hexagon, LayoutDashboard, Panda, Radio, Toolbox, Wrench } from '@lucide/vue';
+import { Hexagon, Radio } from '@lucide/vue';
+import { resolveIcon } from 'virtual:desk-icons';
+import config from './config/config.json';
 
 const store = useStore();
-const links = [
-  { to: '/main', label: 'Main', icon: LayoutDashboard },
-  { to: '/sensors', label: 'Sensors', icon: Radio },
-  { to: '/tools', label: 'Tools', icon: Wrench },
-  { to: '/utilities', label: 'Utilities', icon: Toolbox },
-  { to: '/space_panda', label: 'Space Panda', icon: Panda },
-];
+const links = Object.entries(config.tabs).map(([name, tab]) => ({
+  name,
+  title: tab.title,
+  icon: resolveIcon(tab.icon),
+}));
 onMounted(() => store.startPolling());
 onUnmounted(() => store.stopPolling());
 </script>
@@ -19,14 +19,14 @@ onUnmounted(() => store.stopPolling());
 <template>
   <div class="desk-shell">
     <header class="app-header">
-      <RouterLink to="/main" class="brand" aria-label="RGT Desk home">
+      <RouterLink :to="{ name: config.defaultTab }" class="brand" aria-label="RGT Desk home">
         <Hexagon :size="23" :stroke-width="1.7" />
         <span>RGT <strong>Desk</strong></span>
       </RouterLink>
       <nav class="main-nav" aria-label="Main navigation">
-        <RouterLink v-for="link in links" :key="link.to" :to="link.to" class="nav-link" exact-active-class="is-active">
+        <RouterLink v-for="link in links" :key="link.name" :to="{ name: link.name }" class="nav-link" exact-active-class="is-active">
           <component :is="link.icon" :size="17" :stroke-width="1.7" />
-          <span>{{ link.label }}</span>
+          <span>{{ link.title }}</span>
         </RouterLink>
       </nav>
       <div class="connection-state" role="status">
@@ -38,7 +38,7 @@ onUnmounted(() => store.stopPolling());
       <div v-if="store.connection === 'disconnected'" class="connection-banner" role="alert">
         <Radio :size="16" /><span>Backend disconnected. Status may be out of date. Reconnecting…</span>
       </div>
-      <RouterView />
+      <RouterView :key="$route.name" />
     </main>
   </div>
 </template>

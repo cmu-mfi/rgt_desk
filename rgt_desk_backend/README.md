@@ -34,7 +34,7 @@ curl -X POST http://localhost:8000/execute_service \
   -d '{"name": "set_io", "params": {"robot": "ur20", "pin": 0, "state": 1}}'
 ```
 
-Errors: an unknown name returns **404**; a missing or invalid param returns **400**. The frontend sends defaults derived from `panels.json`.
+Errors: an unknown name returns **404**; a missing or invalid param returns **400**. The frontend sends defaults derived from its `src/config/config.json`.
 
 The Utilities tab's **Gripper Command** pane sends `control_msgs/action/ParallelGripperCommand` to `/gripper/robotiq_gripper_controller/gripper_cmd` for `robotiq_85_left_knuckle_joint`. Its position slider ranges from 0 to 1 in steps of 0.01 and defaults to 0. Sending requires clicking **Command gripper**. Start the gripper controller before sending commands. The same backend call is:
 
@@ -98,7 +98,7 @@ No Python changes needed. Process name = tmux window name = status key = fronten
 
 1. `process_scripts/<name>.sh` (or `service_scripts/<name>.sh`) — `chmod +x`
 2. `rgt_desk_backend/config.json` — entry with a `command` template and a `node_name` matching the ROS node to monitor
-3. `rgt_desk_frontend/src/config/panels.json` — panel entry under the right tab; param `key`s must match the `{placeholder}`s
+3. `rgt_desk_frontend/src/config/config.json` — panel entry under the right tab; param `key`s must match the `{placeholder}`s
 
 **Gotcha:** the configured `node_name` must match a ROS node launched by the script for status to reach `running`. If it never matches, the card stays yellow (`started`) forever.
 

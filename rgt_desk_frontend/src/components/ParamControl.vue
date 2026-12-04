@@ -3,7 +3,7 @@ import ToggleSwitch from './ToggleSwitch.vue';
 import SliderInput from './SliderInput.vue';
 import DropdownMenu from './DropdownMenu.vue';
 import TextInput from './TextInput.vue';
-import panelsConfig from '../config/panels.json';
+import panelsConfig from '../config/config.json';
 
 defineProps({
   param: {
@@ -20,7 +20,7 @@ defineEmits(['update:modelValue']);
 const OPTION_SETS = panelsConfig.options ?? {};
 
 // A param's `options` is either the name of a shared option set in
-// panels.json (e.g. "robots") or an inline array of { label, value }.
+// the frontend config (e.g. "robots") or an inline array of { label, value }.
 function resolveOptions(param) {
   return Array.isArray(param.options) ? param.options : OPTION_SETS[param.options] ?? [];
 }

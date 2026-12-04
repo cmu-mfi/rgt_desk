@@ -104,7 +104,7 @@ ros2 service call /$1/grip robot_manager_interfaces/srv/Grip "{force: $2}"
 
 A process only shows `running` once its tmux window exists *and* a matching ROS node is visible, so launch your nodes with the process name in their namespace/name.
 
-**3. Add a panel** in `rgt_desk_frontend/src/config/panels.json` under the right tab. Param `key`s must match the `{placeholder}`s in `config.json`:
+**3. Add a panel** in `rgt_desk_frontend/src/config/config.json` under the right tab. Param `key`s must match the `{placeholder}`s in the backend config:
 
 ```json
 { "type": "process", "id": "lidar", "title": "Lidar", "params": [] },
@@ -114,11 +114,13 @@ A process only shows `running` once its tmux window exists *and* a matching ROS 
 ]}
 ```
 
-Param types: `toggle`, `slider` (`min`/`max`/`step`), and `select` (`options` is either the name of a shared option set defined in `panels.json`, like `robots`, or an inline `[{label, value}]` array). The panel's `default` fields become the store's initial values. No other frontend code is needed — the card, its controls, and its defaults are all generated from the config.
+Param types: `toggle`, `slider` (`min`/`max`/`step`), and `select` (`options` is either the name of a shared option set defined in the frontend config, like `robots`, or an inline `[{label, value}]` array). The panel's `default` fields become the store's initial values. No other frontend code is needed — the card, its controls, and its defaults are all generated from the config.
 
 Select controls use side-by-side buttons for up to four options by default. Add `"display": "segmented"` to keep the buttons as the option list grows; they wrap to fit the panel. Both tool selectors use this setting.
 
-To reassign panes, move their complete objects between `tabs.main.panels`, `tabs.sensors.panels`, `tabs.tools.panels`, `tabs.utilities.panels`, and `tabs.space_panda.panels` in `rgt_desk_frontend/src/config/panels.json`. Array order controls display order. Keep each pane's `id` unchanged and unique across tabs; its parameters, defaults, actions, and status follow it automatically. Each tab also sets its own `columns` and `logs`. Tools starts empty so you can choose its contents. Rebuild the frontend after editing when using the preview server; Vite development mode reloads automatically.
+The frontend `config.json` generates the navigation and routes from `tabs`. Each tab key sets its URL path, the order of entries sets the navigation order, and `defaultTab` selects the home tab. Set a tab's `title`, `icon`, `columns`, `logs`, and `panels` in its entry. Tabs and panels use Lucide names such as `Camera` for their `icon`, with `Radio` as the fallback.
+
+To reassign panes, move their complete objects between tabs' `panels` arrays. Array order controls display order. Keep each pane's `id` unchanged and unique across tabs so its parameters, defaults, actions, and status follow it. Rebuild the frontend after editing when using the preview server. Vite development mode reloads automatically.
 
 **4. Restart both services** (as shown above) to pick up the backend and frontend changes.
 

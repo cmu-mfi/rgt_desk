@@ -1,19 +1,22 @@
 import { createRouter, createWebHistory } from 'vue-router';
-import MainTab from '../views/MainTab.vue';
-import UtilitiesTab from '../views/UtilitiesTab.vue';
-import SensorsTab from '../views/SensorsTab.vue';
-import ToolsTab from '../views/ToolsTab.vue';
-import SpacePandaTab from '../views/SpacePandaTab.vue';
+import PanelGrid from '../components/PanelGrid.vue';
+import config from '../config/config.json';
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
-    { path: '/', redirect: '/main' },
-    { path: '/main', name: 'main', component: MainTab },
-    { path: '/sensors', name: 'sensors', component: SensorsTab },
-    { path: '/tools', name: 'tools', component: ToolsTab },
-    { path: '/utilities', name: 'utilities', component: UtilitiesTab },
-    { path: '/space_panda', name: 'space_panda', component: SpacePandaTab },
+    { path: '/', redirect: { name: config.defaultTab } },
+    ...Object.entries(config.tabs).map(([name, tab]) => ({
+      path: `/${name}`,
+      name,
+      component: PanelGrid,
+      props: {
+        title: tab.title,
+        panels: tab.panels,
+        columns: tab.columns,
+        showLogs: tab.logs,
+      },
+    })),
   ]
 });
 

@@ -61,10 +61,13 @@ class GripperCommandTests(unittest.TestCase):
                     f"position: [{float(position)}]}}}}",
                 ])
 
-    def test_utilities_slider_matches_backend(self):
-        path = Path(__file__).resolve().parents[2] / "rgt_desk_frontend/src/config/panels.json"
-        panels = json.loads(path.read_text())["tabs"]["utilities"]["panels"]
-        panel = next(panel for panel in panels if panel["id"] == "gripper_command")
+    def test_frontend_slider_matches_backend(self):
+        path = Path(__file__).resolve().parents[2] / "rgt_desk_frontend/src/config/config.json"
+        tabs = json.loads(path.read_text())["tabs"]
+        panel = next(
+            panel for tab in tabs.values() for panel in tab["panels"]
+            if panel["id"] == "gripper_command"
+        )
         self.assertEqual(panel["type"], "service")
         position, = panel["params"]
         self.assertEqual((position["key"], position["min"], position["max"]), ("position", 0, 1))

@@ -1,8 +1,8 @@
 import { defineStore } from 'pinia';
 import api from '../services/api';
-import panelsConfig from '../config/panels.json';
+import panelsConfig from '../config/config.json';
 
-// Fallback initial values per param type; an explicit `default` in panels.json wins.
+// Fallback initial values per param type; an explicit `default` in the frontend config wins.
 const PARAM_DEFAULTS = {
   toggle: () => false,
   select: () => '',
@@ -10,7 +10,7 @@ const PARAM_DEFAULTS = {
   text: () => '',
 };
 
-// Store defaults and service status keys are derived from panels.json,
+// Store defaults and service status keys are derived from the frontend config,
 // so adding a panel never requires touching this file.
 function buildInitialConfigs() {
   const configs = {};
