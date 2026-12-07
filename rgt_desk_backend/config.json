@@ -4,6 +4,10 @@
       "node_name": "ynx_robot_manager",
       "ready_topic": "/nex10/ready",
       "command": "../process_scripts/nex10.sh {use_mock_hardware} {use_ft_sensor}"
+    },
+    "foxglove_bridge": {
+      "node_name": "foxglove_bridge",
+      "command": "../process_scripts/foxglove_bridge.sh"
     }
   },
   "services": {

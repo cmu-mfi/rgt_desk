@@ -72,6 +72,14 @@
             { "key": "pin", "type": "select", "label": "Pin", "options": "pins", "default": 0 },
             { "key": "state", "type": "select", "label": "State", "options": "states", "default": 0 }
           ]
+        },
+        {
+          "type": "process",
+          "id": "foxglove_bridge",
+          "icon": "Network",
+          "title": "Foxglove Bridge",
+          "description": "Start the Foxglove Bridge",
+          "params": []
         }
       ]
     }
