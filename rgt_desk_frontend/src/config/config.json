@@ -164,7 +164,7 @@
         {
           "type": "process",
           "id": "pneutact",
-          "icon": "Settings2",
+          "icon": "Axis3d",
           "title": "Pneutact Serial to ROS2",
           "description": "Start streaming pneutact data over ROS2",
           "params": []
