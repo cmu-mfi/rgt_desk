@@ -42,6 +42,10 @@
       "node_name": "gelsight_driver_node",
       "command": "../process_scripts/tool_side_gelsight.sh"
     },
+    "pneutact": {
+      "node_name": "pneumatic",
+      "command": "../process_scripts/pneutact.sh"
+    },
     "gripper": {
       "node_name": "robotiqgripperhardwareinterface",
       "command": "../process_scripts/gripper.sh {use_mock_hardware}"

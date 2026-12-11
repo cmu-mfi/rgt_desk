@@ -160,6 +160,14 @@
           "params": [
             { "key": "position", "type": "slider", "label": "Position", "min": 0, "max": 1, "step": 0.01, "default": 0 }
           ]
+        },
+        {
+          "type": "process",
+          "id": "pneutact",
+          "icon": "Settings2",
+          "title": "Pneutact Serial to ROS2",
+          "description": "Start streaming pneutact data over ROS2",
+          "params": []
         }
       ]
     },
